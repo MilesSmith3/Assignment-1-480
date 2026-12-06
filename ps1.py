@@ -37,7 +37,7 @@ class EightPuzzleState:
         return "".join([str(x) for row in self.board for x in row])
 
 # YOUR CODE HERE — add additional methods or functions
-def goal_test(self) -> bool:
+    def goal_test(self) -> bool:
         return self.board == EightPuzzleState.GOAL_BOARD
 
     def heuristic(self) -> int:
