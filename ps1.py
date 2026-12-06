@@ -41,7 +41,6 @@ class EightPuzzleState:
         return self.board == EightPuzzleState.GOAL_BOARD
 
     def heuristic(self) -> int:
-        """Sum of Manhattan distances of each block (not the blank) to its goal spot."""
         total = 0
         for r in range(3):
             for c in range(3):
@@ -52,7 +51,6 @@ class EightPuzzleState:
         return total
 
     def successors(self) -> list[EightPuzzleState]:
-        """All states reachable by sliding one block into the blank space."""
         blank_r, blank_c = next((r, c) for r in range(3) for c in range(3)
                                 if self.board[r][c] == 0)
         result = []
@@ -67,10 +65,6 @@ class EightPuzzleState:
         #I used Ai to help me wrte this section of the code
 
 def solution(puzzle_description: str) -> list[EightPuzzleState]:
-    """
-    Find the list of EightPuzzleStates that leads to a solution.
-    puzzle_description: a string describing the puzzle to solve in the form 123450786 where 0 is the blank space, and it is assumed that each row is 3 characters long.
-    """
     digits = [int(ch) for ch in puzzle_description]
     board = [digits[0:3], digits[3:6], digits[6:9]]
     initial = EightPuzzleState(board)
